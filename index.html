@@ -1,97 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>水波进度样式</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background-color: rgb(177, 177, 177);
-        }
-
-        .container {
-            margin: auto;
-            width: 500px;
-            height: 500px;
-            /* border: 1px solid #000; */
-            position: relative;
-        }
-
-        .container .box {
-            position: absolute;
-            border-radius: 50%;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 250px;
-            height: 250px;
-            border: 1px solid #000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-        }
-
-        .container .box span {
-            font-size: 100px;
-            z-index: 999;
-        }
-
-        .container .box .water {
-            position: absolute;
-            top: 105%;
-            width: 250px;
-            height: 250px;
-            border-radius: 45%;
-            background-color: aqua;
-            transition: top 2s ease;
-            animation: rotate 2.5s linear infinite;
-        }
-
-        @keyframes rotate {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(365deg);
-            }
-        }
-
-        input {
-            position: absolute;
-            bottom: 15%;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-    </style>
+    <title>音频可视化</title>
+    <link rel="stylesheet" href="./index.css">
 </head>
 
 <body>
-    <div class="container">
-        <div class="box">
-            <span>0</span>
-            <div class="water"></div>
-        </div>
-        <input type="range" max="100" min="0" step="1" value="0">
-    </div>
-    <script>
-        const num = document.querySelector('span')
-        const water = document.querySelector('.water')
-        const range = document.querySelector('input')
-        range.addEventListener('input', () => {
-            num.innerText = range.value;
-            const top = range.value == 0 ? '105' : 100 - range.value
-            water.style.top = top + "%"
-        })
-    </script>
+    <canvas></canvas>
+    <audio src="./Michelson - 夏の喚.mp3" controls></audio>
+    <script src="./index.js"></script>
 </body>
 
 </html>
